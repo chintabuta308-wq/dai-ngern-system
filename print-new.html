@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ใบรับเสื้อร้านด้ายเงิน - ระบบใหม่</title>
+  <style>
+    /* ตั้งค่าพื้นฐาน */
+    body {
+      font-family: 'Thonburi', 'Tahoma', sans-serif;
+      margin: 0; padding: 0;
+      font-weight: normal !important; /* เอาตัวหนาออกตามคำขอ */
+    }
+    .container {
+      width: 105mm; /* ขนาด A6 */
+      margin: auto;
+      padding: 12mm; /* เว้นขอบกระดาษกว้างๆ */
+    }
+    
+    /* หัวข้อบนสุด (สีน้ำเงิน) */
+    .title {
+      font-size: 26px !important; 
+      color: blue !important; 
+      text-align: center;
+      margin-bottom: 45px !important; /* เว้นระยะห่างจากส่วนใบรับมากพิเศษ */
+    }
+
+    /* ใบรับเสื้อร้านด้ายเงิน (เทาอ่อน) */
+    .header-row {
+      display: flex; 
+      justify-content: space-between;
+      margin-bottom: 25px; 
+      color: #e0e0e0 !important; 
+      font-size: 19px !important;
+    }
+
+    /* เลขที่ (สีแดง) */
+    .id-red { color: red !important; font-size: 24px !important; }
+    
+    /* การจัดเลย์เอาต์แบบบรรทัดเดียวกัน */
+    .row-inline {
+      display: flex; 
+      align-items: baseline; 
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .row-2col {
+      display: flex; 
+      gap: 25px; 
+      margin-bottom: 18px;
+    }
+    .col { 
+      display: flex; 
+      align-items: baseline; 
+      gap: 10px; 
+      flex: 1; 
+    }
+
+    /* สไตล์หัวข้อและข้อมูล */
+    .label { 
+      font-size: 19px !important; 
+      color: #333; 
+      white-space: nowrap; 
+    }
+    
+    /* นัดรับวันที่ (หัวข้อสีน้ำเงิน) */
+    .label-blue { 
+      color: blue !important; 
+      font-size: 24px !important; 
+    }
+    
+    .value { font-size: 24px !important; }
+    .value-lg { font-size: 28px !important; }
+    
+    /* วันนัดรับ (ตัวเลขสีแดง) */
+    .date-value { 
+      font-size: 40px !important; 
+      color: red !important; 
+    }
+
+    @media print {
+      @page { size: A6 portrait; margin: 0; }
+      .container { width: 100%; padding: 10mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">รับเสื้อเวลา 9.00-18.30 น. เท่านั้น</div>
+    
+    <div class="header-row">
+      <span>ใบรับเสื้อร้านด้ายเงิน</span>
+      <span class="id-red">เลขที่ <span id="iddata"></span></span>
+    </div>
+
+    <!-- แถว: ชื่อ-สกุล -->
+    <div class="row-inline">
+      <span class="label">ชื่อ-สกุล</span>
+      <span class="value" id="info1"></span>
+    </div>
+
+    <!-- แถว: ชื่อเล่น/Eng -->
+    <div class="row-inline">
+      <span class="label">ชื่อเล่น/Eng</span>
+      <span class="value" id="info3"></span>
+    </div>
+
+    <!-- แถว: โรงเรียน -->
+    <div class="row-inline">
+      <span class="label">โรงเรียน</span>
+      <span class="value-lg" id="info4"></span>
+    </div>
+
+    <!-- แถวคู่: ชั้น และ เลขประจำตัว -->
+    <div class="row-2col">
+      <div class="col"><span class="label">ชั้น</span><span class="value" id="info5"></span></div>
+      <div class="col"><span class="label">เลขประจำตัว</span><span class="value" id="info6"></span></div>
+    </div>
+
+    <!-- แถวคู่: เสื้อ น.ร. และ พละ -->
+    <div class="row-2col">
+      <div class="col"><span class="label">เสื้อ น.ร.</span><span class="value" id="info7"></span></div>
+      <div class="col"><span class="label">พละ</span><span class="value" id="info8"></span></div>
+    </div>
+
+    <!-- แถวคู่: เพิ่มดาว และ เย็บป้าย (รายการที่เพิ่มใหม่) -->
+    <div class="row-2col">
+      <div class="col"><span class="label">เพิ่มดาว</span><span id="star" class="value"></span></div>
+      <div class="col"><span class="label">เย็บป้าย</span><span id="tag" class="value"></span></div>
+    </div>
+
+    <!-- แถว: อื่นๆ -->
+    <div class="row-inline">
+      <span class="label">อื่นๆ</span>
+      <span class="value" id="info9"></span>
+    </div>
+
+    <!-- แถว: เบอร์ติดต่อ -->
+    <div class="row-inline" style="margin-top:25px;">
+      <span class="label">เบอร์ติดต่อ</span>
+      <span class="value" id="info10"></span>
+    </div>
+
+    <!-- แถว: นัดรับวันที่ (หัวน้ำเงิน วันแดง) -->
+    <div class="row-inline" style="margin-top:20px;">
+      <span class="label label-blue">นัดรับวันที่</span>
+      <span class="date-value" id="info11"></span>
+    </div>
+  </div>
+
+  <script>
+    // ดึงค่าจาก URL
+    const urlParams = new URLSearchParams(window.location.search);
+    document.getElementById('iddata').innerText = urlParams.get('iddata') || '-';
+    document.getElementById('info1').innerText = urlParams.get('info1') || '-';
+    document.getElementById('info3').innerText = urlParams.get('info3') || '-';
+    document.getElementById('info4').innerText = urlParams.get('info4') || '-';
+    document.getElementById('info5').innerText = urlParams.get('info5') || '-';
+    document.getElementById('info6').innerText = urlParams.get('info6') || '-';
+    document.getElementById('info7').innerText = urlParams.get('info7') || '-';
+    document.getElementById('info8').innerText = urlParams.get('info8') || '-';
+    document.getElementById('star').innerText = urlParams.get('star') ? urlParams.get('star') + ' ดวง' : '-';
+    document.getElementById('tag').innerText = urlParams.get('tag') ? urlParams.get('tag') + ' จุด' : '-';
+    document.getElementById('info9').innerText = urlParams.get('info9') || '-';
+    document.getElementById('info10').innerText = urlParams.get('info10') || '-';
+    
+    // จัดการเรื่องวันที่ให้เป็นแบบไทย
+    const rawDate = urlParams.get('info11');
+    if(rawDate) {
+      const d = new Date(rawDate);
+      const months = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+      if(!isNaN(d.getTime())) {
+        document.getElementById('info11').innerText = `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()+543}`;
+      }
+    }
+
+    // สั่งพิมพ์อัตโนมัติเมื่อโหลดเสร็จ
+    window.onload = () => { 
+      setTimeout(() => {
+        window.print();
+        // window.close(); // ปิดหน้าต่างอัตโนมัติหลังพิมพ์ (ถ้าต้องการ)
+      }, 500); 
+    };
+  </script>
+</body>
+</html>
